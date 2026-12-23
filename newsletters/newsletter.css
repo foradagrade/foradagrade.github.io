@@ -3,6 +3,10 @@
 /* uma coluna centrada, na largura de leitura; vence o .row > .in (72rem) da landing */
 .row > .in.nl { max-width: calc(var(--measure) + 2 * var(--gutter)); }
 
+/* topo: interruptor de tema à esquerda, logo no centro, como na landing */
+.r-bar.top-center.nl-top .controls { grid-column: 1; grid-row: 1; justify-self: start; }
+.r-bar.top-center.nl-top .mark { grid-row: 1; }
+
 /* caixa do título */
 .nl-hero h1 { font-size: clamp(1.9rem, 6.4vw, 3rem); max-width: 22ch; }
 .nl-kicker { margin: 0 0 var(--s2); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hi-muted); }
