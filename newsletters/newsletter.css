@@ -9,22 +9,21 @@
 .r-bar.top-center.nl-top .controls { grid-column: 1; grid-row: 1; justify-self: start; }
 .r-bar.top-center.nl-top .mark { grid-row: 1; }
 
-/* caixa do título */
-/* título à esquerda e, de 640 px pra cima, a foto do colunista à direita ocupando o vão */
-.nl-hero { display: grid; gap: var(--s3); align-items: center; }
-.nl-hero h1 { font-size: clamp(1.9rem, 5.6vw, 3.25rem); max-width: none; text-wrap: pretty; }
-.nl-hero-avatar { display: none; width: clamp(7rem, 15vw, 10rem); height: auto; border-radius: 50%; border: 3px solid var(--hi-accent-2); }
-@media (min-width: 640px) {
-  .nl-hero:has(.nl-hero-avatar) { grid-template-columns: minmax(0, 1fr) auto; }
-  .nl-hero-avatar { display: block; }
-  .nl-by img { display: none; }
-}
-.nl-kicker { margin: 0 0 var(--s2); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hi-muted); }
-.nl-kicker time { color: var(--hi-ink); }
-.nl-draft { display: inline-block; margin-right: .5ch; padding: .1rem .45rem; border: 1px solid var(--hi-accent-2); border-radius: .2rem; color: var(--hi-accent-2); font-weight: 700; }
-.nl-by { display: flex; align-items: center; gap: .75rem; margin: var(--s3) 0 0; font-size: .875rem; color: var(--hi-muted); }
-.nl-by b { color: var(--hi-ink); }
+/* cabeça da coluna, como nos jornais: rótulo de opinião, título só com tipografia, linha fina,
+   assinatura com foto pequena e fio antes do texto */
+.nl-head { margin-bottom: var(--s4); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.nl-label { margin: 0 0 var(--s2); font: 700 .75rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); }
+.nl-head h1 { max-width: none; font-size: clamp(2rem, 6vw, 3.25rem); color: var(--ink); text-wrap: balance; }
+.nl-deck { margin: var(--s2) 0 0; max-width: 46rem; font-size: 1.125rem; line-height: 1.55; color: var(--muted); }
+.nl-draft { display: inline-block; margin-right: 1ch; padding: .05rem .4rem; border: 1px solid currentColor; border-radius: .2rem; }
+.nl-by { display: flex; align-items: center; gap: .75rem; margin-top: var(--s3); }
+.nl-by p { margin: 0; font-size: .8125rem; line-height: 1.4; color: var(--muted); }
+.nl-by b { color: var(--ink); }
 .nl-by img, .nl-author img { border-radius: 50%; border: 2px solid var(--accent-2); background: #000; }
+
+/* caixa preta da landing, só no arquivo */
+.nl-box { margin-bottom: var(--s3); }
+.nl-kicker { margin: 0 0 var(--s2); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hi-muted); }
 
 /* coluna + lateral */
 .nl-grid { display: grid; gap: var(--s4); }
