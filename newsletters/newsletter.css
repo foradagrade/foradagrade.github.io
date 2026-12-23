@@ -10,7 +10,15 @@
 .r-bar.top-center.nl-top .mark { grid-row: 1; }
 
 /* caixa do título */
-.nl-hero h1 { font-size: clamp(2rem, 6vw, 3.75rem); max-width: none; }
+/* título à esquerda e, de 640 px pra cima, a foto do colunista à direita ocupando o vão */
+.nl-hero { display: grid; gap: var(--s3); align-items: center; }
+.nl-hero h1 { font-size: clamp(1.9rem, 5.6vw, 3.25rem); max-width: none; text-wrap: pretty; }
+.nl-hero-avatar { display: none; width: clamp(7rem, 15vw, 10rem); height: auto; border-radius: 50%; border: 3px solid var(--hi-accent-2); }
+@media (min-width: 640px) {
+  .nl-hero:has(.nl-hero-avatar) { grid-template-columns: minmax(0, 1fr) auto; }
+  .nl-hero-avatar { display: block; }
+  .nl-by img { display: none; }
+}
 .nl-kicker { margin: 0 0 var(--s2); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hi-muted); }
 .nl-kicker time { color: var(--hi-ink); }
 .nl-draft { display: inline-block; margin-right: .5ch; padding: .1rem .45rem; border: 1px solid var(--hi-accent-2); border-radius: .2rem; color: var(--hi-accent-2); font-weight: 700; }
