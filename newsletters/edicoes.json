@@ -2,9 +2,9 @@
   {
     "data": "2026-12-23",
     "numero": 1,
-    "titulo": "Qwen4-35B bate 100,5 tok/s numa 3060 e já serve para programar",
+    "titulo": "A IA cabe na mesa; o preço, não",
     "periodo": "1 a 22 de dezembro de 2026",
-    "resumo": "O Qwen4-35B-A3B dominou dezembro. Numa RTX 3060 de 12 GB, com quantização UD-IQ4_XS e o motor Strata, gerou 100,5 tok/s e leu o prompt a 2.267 tok/s, com 655 mil tokens de contexto. É 2,54x o llama.cpp do início. O grupo concluiu que já dá para programar com ele.",
+    "resumo": "Quando Aaron Swartz baixou milhões de artigos do JSTOR pela rede do MIT, a promotoria americana respondeu com acusações que somavam até 35 anos de prisão; ele morreu aos 26. Hoje a disputa mudou de endereço: o obstáculo raramente é o processo, é o preço da memória e a cláusula de uma licença. A IA aberta já roda na mesa de trabalho, mas continua alugada. Primeiro, porque a barreira técnica despencou; segundo, porque o acesso continua mediado por quem decide hardware e permissão.",
     "rascunho": true
   }
 ]

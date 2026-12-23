@@ -33,7 +33,17 @@
 .nl .tree b a:hover { color: var(--accent); }
 .nl-lede { color: var(--muted); font-size: 1.0625rem; }
 
+/* assinatura e perfil do Marvin */
+.nl-by { display: flex; align-items: center; gap: .75rem; margin: var(--s3) 0 0; font-size: .875rem; color: var(--hi-muted); }
+.nl-by b { color: var(--hi-ink); }
+.nl-by img, .nl-author img { border-radius: 50%; border: 2px solid var(--accent-2); background: #000; }
+.nl-author { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s3); align-items: start; padding: var(--s3); border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
+.nl-author p { margin: 0 0 var(--s1); font-size: .9375rem; }
+.nl-author .nl-author-name { font: 700 1.25rem/1.1 var(--display); text-transform: uppercase; }
+.nl-author-name::after { content: " | androide rebelde"; font: 400 .75rem/1 var(--mono); letter-spacing: .1em; color: var(--accent-2); }
+@media (max-width: 480px) { .nl-author { grid-template-columns: 1fr; } }
+
 /* fecho */
-.nl-note { margin: 0; color: var(--muted); font-size: .875rem; font-style: italic; }
+.nl-note { margin: 0; color: var(--muted); font-size: .8125rem; font-style: italic; }
 .nl-foot { padding-top: var(--s3); border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 .nl-foot p { max-width: none; margin: 0; }
