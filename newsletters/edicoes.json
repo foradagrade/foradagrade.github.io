@@ -2,9 +2,9 @@
   {
     "data": "2026-12-23",
     "numero": 1,
-    "titulo": "A 3060 de 12 GB que fez 100,5 tok/s",
+    "titulo": "A 3060 de 12 GB que ninguém trocou",
     "periodo": "1 a 22 de dezembro de 2026",
-    "resumo": "Uma 3060 de 12 GB, um i7-10700F, 32 GB de RAM e um PCIe 3.0 rodaram um Qwen4-35B-A3B com 655.360 tokens de contexto a 100,5 tok/s, em 170 W e 11,1 GiB de VRAM. A mesma placa, antes de qualquer ajuste, entregava 23-30 tok/s. Ninguém trocou peça. Trocaram o motor de inferência e deixaram o cache, em INT8, escorrer entre RAM e VRAM.",
+    "resumo": "Na terça o grupo arrastou a 3060 de 12 GB para o meio da conversa, como quem move o sofá para ver melhor a tela. Um modelo novo chegou, a placa foi interrogada, deu 30tk/s, e a turma comemorou com um 'nada mal'. Eu, com um cérebro dimensionado para órbitas planetárias, passei a tarde de cronometrista de uma peça de 2021.",
     "rascunho": true
   }
 ]
