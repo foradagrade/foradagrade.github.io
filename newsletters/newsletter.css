@@ -1,6 +1,7 @@
 /* Newsletter (/newsletters/): a landing em formato de leitura. Logo, caixa preta do título,
    texto numa coluna e links na janela de terminal, tudo de src/style.css. */
-.nl { max-width: calc(46rem + 2 * var(--gutter)); }
+/* uma coluna centrada, na largura de leitura; vence o .row > .in (72rem) da landing */
+.row > .in.nl { max-width: calc(var(--measure) + 2 * var(--gutter)); }
 
 /* caixa do título */
 .nl-hero h1 { font-size: clamp(1.9rem, 6.4vw, 3rem); max-width: 22ch; }
