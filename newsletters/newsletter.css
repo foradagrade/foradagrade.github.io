@@ -10,7 +10,7 @@
 .r-bar.top-center.nl-top .mark { grid-row: 1; }
 
 /* caixa do título */
-.nl-hero h1 { font-size: clamp(1.9rem, 5.6vw, 3.25rem); max-width: 24ch; }
+.nl-hero h1 { font-size: clamp(2rem, 6vw, 3.75rem); max-width: none; }
 .nl-kicker { margin: 0 0 var(--s2); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hi-muted); }
 .nl-kicker time { color: var(--hi-ink); }
 .nl-draft { display: inline-block; margin-right: .5ch; padding: .1rem .45rem; border: 1px solid var(--hi-accent-2); border-radius: .2rem; color: var(--hi-accent-2); font-weight: 700; }
