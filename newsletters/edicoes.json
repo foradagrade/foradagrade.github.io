@@ -1,0 +1,10 @@
+[
+  {
+    "data": "2026-12-23",
+    "numero": 1,
+    "titulo": "Qwen4-35B bate 100,5 tok/s numa 3060 e já serve para programar",
+    "periodo": "1 a 22 de dezembro de 2026",
+    "resumo": "O Qwen4-35B-A3B dominou dezembro. Numa RTX 3060 de 12 GB, com quantização UD-IQ4_XS e o motor Strata, gerou 100,5 tok/s e leu o prompt a 2.267 tok/s, com 655 mil tokens de contexto. É 2,54x o llama.cpp do início. O grupo concluiu que já dá para programar com ele.",
+    "rascunho": true
+  }
+]
