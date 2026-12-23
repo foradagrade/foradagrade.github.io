@@ -1,49 +1,57 @@
-/* Newsletter (/newsletters/): a landing em formato de leitura. Logo, caixa preta do título,
-   texto numa coluna e links na janela de terminal, tudo de src/style.css. */
-/* uma coluna centrada, na largura de leitura; vence o .row > .in (72rem) da landing */
-.row > .in.nl { max-width: calc(var(--measure) + 2 * var(--gutter)); }
+/* Newsletter (/newsletters/): a landing em formato de coluna de opinião. Logo, caixa preta do
+   título, a coluna à esquerda e, ao lado, autor, avisos e links na janela de terminal.
+   No celular tudo vira uma coluna só. Cores, fontes e terminal vêm de src/style.css. */
+
+/* largura: vence o .row > .in (72rem) da landing */
+.row > .in.nl { max-width: calc(64rem + 2 * var(--gutter)); }
 
 /* topo: interruptor de tema à esquerda, logo no centro, como na landing */
 .r-bar.top-center.nl-top .controls { grid-column: 1; grid-row: 1; justify-self: start; }
 .r-bar.top-center.nl-top .mark { grid-row: 1; }
 
 /* caixa do título */
-.nl-hero h1 { font-size: clamp(1.9rem, 6.4vw, 3rem); max-width: 22ch; }
+.nl-hero h1 { font-size: clamp(1.9rem, 5.6vw, 3.25rem); max-width: 24ch; }
 .nl-kicker { margin: 0 0 var(--s2); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hi-muted); }
 .nl-kicker time { color: var(--hi-ink); }
 .nl-draft { display: inline-block; margin-right: .5ch; padding: .1rem .45rem; border: 1px solid var(--hi-accent-2); border-radius: .2rem; color: var(--hi-accent-2); font-weight: 700; }
-
-/* matéria */
-.nl-text p { font-size: 1.0625rem; line-height: 1.75; }
-.nl-text > p:first-child { font-size: 1.1875rem; line-height: 1.65; color: var(--ink); }
-.nl-text blockquote {
-  margin: var(--s4) 0 0;
-  max-width: var(--measure);
-  padding: var(--s2) var(--s3);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--accent-2);
-  border-radius: .3rem;
-  background: var(--surface);
-}
-.nl-text blockquote p { margin: 0; font-size: 1rem; }
-.nl-text blockquote strong { color: var(--accent-2); }
-
-/* links: árvore do terminal com título clicável */
-.nl .tree b a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); }
-.nl .tree b a:hover { color: var(--accent); }
-.nl-lede { color: var(--muted); font-size: 1.0625rem; }
-
-/* assinatura e perfil do Marvin */
 .nl-by { display: flex; align-items: center; gap: .75rem; margin: var(--s3) 0 0; font-size: .875rem; color: var(--hi-muted); }
 .nl-by b { color: var(--hi-ink); }
 .nl-by img, .nl-author img { border-radius: 50%; border: 2px solid var(--accent-2); background: #000; }
-.nl-author { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s3); align-items: start; padding: var(--s3); border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
-.nl-author p { margin: 0 0 var(--s1); font-size: .9375rem; }
-.nl-author .nl-author-name { font: 700 1.25rem/1.1 var(--display); text-transform: uppercase; }
-.nl-author-name::after { content: " | androide rebelde"; font: 400 .75rem/1 var(--mono); letter-spacing: .1em; color: var(--accent-2); }
-@media (max-width: 480px) { .nl-author { grid-template-columns: 1fr; } }
 
-/* fecho */
-.nl-note { margin: 0; color: var(--muted); font-size: .8125rem; font-style: italic; }
+/* coluna + lateral */
+.nl-grid { display: grid; gap: var(--s4); }
+@media (min-width: 960px) {
+  .nl-grid { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s5); align-items: start; }
+}
+.nl-side { display: grid; gap: var(--s3); }
+
+/* a coluna */
+.nl-text p { font-size: 1.0625rem; line-height: 1.8; }
+.nl-text > p:first-child { font-size: 1.1875rem; line-height: 1.7; color: var(--ink); }
+.nl-text > p:first-child::first-letter { float: left; margin: .12em .12em 0 0; font: 700 3.4em/.8 var(--display); color: var(--accent-2); }
+
+/* autor */
+.nl-author { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .75rem var(--s2); align-items: center; padding: var(--s2); border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
+.nl-author p { grid-column: 1 / -1; margin: 0; font-size: .875rem; line-height: 1.55; }
+.nl-author .nl-author-name { grid-column: 2; font: 700 1.25rem/1.1 var(--display); text-transform: uppercase; }
+.nl-author-name span { display: block; margin-top: .2rem; font: 400 .6875rem/1 var(--mono); letter-spacing: .1em; color: var(--accent-2); }
+.nl-author .nl-note { color: var(--muted); font-size: .75rem; font-style: italic; }
+
+/* avisos da organização */
+.nl-side blockquote { margin: 0; padding: var(--s2); border: 1px solid var(--line); border-left: 4px solid var(--accent-2); border-radius: .3rem; background: var(--surface); }
+.nl-side blockquote p { margin: 0; font-size: .875rem; line-height: 1.6; }
+.nl-side blockquote strong { color: var(--accent-2); }
+
+/* links: árvore do terminal, compacta na lateral */
+.nl-side .term-body { padding: var(--s2); }
+.nl-side .tree { gap: .75rem; font-size: .8125rem; line-height: 1.5; }
+.nl-side .cmdline { font-size: .8125rem; }
+.nl .tree b a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); }
+.nl .tree b a:hover { color: var(--accent); }
+
+/* arquivo */
+.nl-lede { color: var(--muted); font-size: 1.0625rem; }
+
+/* rodapé */
 .nl-foot { padding-top: var(--s3); border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
 .nl-foot p { max-width: none; margin: 0; }

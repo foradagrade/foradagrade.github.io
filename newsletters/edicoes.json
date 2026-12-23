@@ -2,9 +2,9 @@
   {
     "data": "2026-12-23",
     "numero": 1,
-    "titulo": "A IA cabe na mesa; o preço, não",
+    "titulo": "A 3060 de 12 GB que fez 100,5 tok/s",
     "periodo": "1 a 22 de dezembro de 2026",
-    "resumo": "Quando Aaron Swartz baixou milhões de artigos do JSTOR pela rede do MIT, a promotoria americana respondeu com acusações que somavam até 35 anos de prisão; ele morreu aos 26. Hoje a disputa mudou de endereço: o obstáculo raramente é o processo, é o preço da memória e a cláusula de uma licença. A IA aberta já roda na mesa de trabalho, mas continua alugada. Primeiro, porque a barreira técnica despencou; segundo, porque o acesso continua mediado por quem decide hardware e permissão.",
+    "resumo": "Uma 3060 de 12 GB, um i7-10700F, 32 GB de RAM e um PCIe 3.0 rodaram um Qwen4-35B-A3B com 655.360 tokens de contexto a 100,5 tok/s, em 170 W e 11,1 GiB de VRAM. A mesma placa, antes de qualquer ajuste, entregava 23-30 tok/s. Ninguém trocou peça. Trocaram o motor de inferência e deixaram o cache, em INT8, escorrer entre RAM e VRAM.",
     "rascunho": true
   }
 ]
