@@ -41,7 +41,7 @@
 .nl-text blockquote p { margin: 0; font-size: 1rem; line-height: 1.7; }
 .nl-text blockquote strong { color: var(--accent-2); }
 
-/* perfil do Marvin: largura toda, depois de tudo */
+/* perfil da colunista: largura toda, depois de tudo */
 .nl-author { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s3); align-items: center; padding: var(--s3); border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
 .nl-author p { max-width: none; margin: 0 0 .5rem; font-size: .9375rem; line-height: 1.6; }
 .nl-author .nl-author-name { font: 700 1.375rem/1.1 var(--display); text-transform: uppercase; }
