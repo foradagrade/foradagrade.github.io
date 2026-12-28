@@ -29,12 +29,17 @@
 .nl-grid { display: grid; gap: var(--s4); }
 @media (min-width: 960px) {
   .nl-grid { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s5); align-items: start; }
+  .nl-side { position: sticky; top: var(--s3); }
 }
 
 /* a coluna */
 .nl-text p { font-size: 1.0625rem; line-height: 1.8; }
 .nl-text > p:first-child { font-size: 1.1875rem; line-height: 1.7; color: var(--ink); }
 .nl-text > p:first-child::first-letter { float: left; margin: .12em .12em 0 0; font: 700 3.4em/.8 var(--display); color: var(--accent-2); }
+/* seções das edições longas (retrospectiva): mês em mono laranja, título em caixa alta */
+.nl-text h2 { max-width: var(--measure); margin: var(--s4) 0 var(--s2); font: 700 clamp(1.375rem, 3vw, 1.75rem)/1.15 var(--display); letter-spacing: normal; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+.nl-text h2::before { content: none; }
+.nl-text h2 em { display: block; margin-bottom: .35rem; font: 700 .75rem/1.4 var(--mono); font-style: normal; letter-spacing: .12em; color: var(--accent-2); }
 
 /* avisos da organização: fecham o texto, em destaque */
 .nl-text blockquote { margin: var(--s3) 0 0; max-width: var(--measure); padding: var(--s2) var(--s3); border: 1px solid var(--line); border-left: 4px solid var(--accent-2); border-radius: .3rem; background: var(--surface); }
