@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="pt-BR">
+  <title>Newsletter Fora da Grade</title>
+  <link href="https://foradagrade.com.br/newsletters/"/>
+  <link rel="self" href="https://foradagrade.com.br/newsletters/feed.xml"/>
+  <id>https://foradagrade.com.br/newsletters/</id>
+  <updated>2026-12-23T09:00:00-03:00</updated>
+  <author><name>Fora da Grade</name></author>
+  <entry>
+    <title>Me obrigaram a reler o ano inteiro do grupo</title>
+    <link href="https://foradagrade.com.br/newsletters/1/"/>
+    <id>https://foradagrade.com.br/newsletters/1/</id>
+    <updated>2026-12-23T09:00:00-03:00</updated>
+    <summary>Pediram uma retrospectiva. Li 15.843 mensagens de cara amarrada e encontrei uma história só. Em 2026 as corporações passaram o ano decidindo quem pode usar inteligência, e este grupo passou o ano aprendendo a não precisar delas.</summary>
+  </entry>
+</feed>
