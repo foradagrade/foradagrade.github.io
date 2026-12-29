@@ -1,3 +1,44 @@
+// Título da caixa preta: o maior tamanho que cabe na largura com o menor número de linhas que ainda
+// deixa a letra grande (2 no computador, 3 ou 4 no celular). Vale para qualquer fonte de título.
+(function () {
+  var h = document.querySelector('.nl-head h1');
+  if (!h) return;
+  function lines() {
+    var range = document.createRange(), tops = {}, n = 0;
+    range.selectNodeContents(h);
+    var rects = range.getClientRects();
+    for (var i = 0; i < rects.length; i++) {
+      var t = Math.round(rects[i].top);
+      if (!tops[t]) { tops[t] = true; n++; }
+    }
+    return n;
+  }
+  function largest(n, w) {
+    var lo = 24, hi = Math.min(128, w / 2);
+    for (var i = 0; i < 12; i++) {
+      var mid = (lo + hi) / 2;
+      h.style.fontSize = mid + 'px';
+      if (lines() <= n && h.scrollWidth <= w) lo = mid; else hi = mid;
+    }
+    return lo;
+  }
+  function fit() {
+    var w = h.clientWidth, min = Math.max(34, Math.min(64, w * .075)), size = 24;
+    for (var n = 1; n <= 5; n++) {
+      size = largest(n, w);
+      if (size >= min) break;
+    }
+    h.style.fontSize = size + 'px';
+  }
+  fit();
+  if (document.fonts) {
+    document.fonts.ready.then(fit);
+    document.fonts.addEventListener('loadingdone', fit);
+  }
+  var timer;
+  addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(fit, 100); });
+})();
+
 // Interruptor de tema da newsletter: o mesmo da landing (src/shared.js), com a transição em círculo.
 // O script inline do <head> já aplicou o tema salvo antes da pintura.
 (function () {

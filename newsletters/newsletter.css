@@ -1,53 +1,76 @@
-/* Newsletter (/newsletters/): a landing em formato de coluna de opinião. Logo, caixa preta do
-   título, a coluna à esquerda e, ao lado, autor, avisos e links na janela de terminal.
-   No celular tudo vira uma coluna só. Cores, fontes e terminal vêm de src/style.css. */
+/* Newsletter (/newsletters/): coluna de opinião numa largura só (720px, ~70 caracteres por linha).
+   Logo, caixa preta com o título, o texto, os links importantes e o perfil da colunista, um embaixo
+   do outro. Cores, fontes e terminal vêm de src/style.css. */
 
 /* largura: vence o .row > .in (72rem) da landing */
-.row > .in.nl { max-width: calc(64rem + 2 * var(--gutter)); }
+.row > .in.nl { max-width: calc(45rem + 2 * var(--gutter)); }
+.page > .row + .row { margin-top: 4.5rem; }
 
 /* topo: interruptor de tema à esquerda, logo no centro, como na landing */
 .r-bar.top-center.nl-top .controls { grid-column: 1; grid-row: 1; justify-self: start; }
 .r-bar.top-center.nl-top .mark { grid-row: 1; }
 
-/* cabeça da coluna, como nos jornais: rótulo de opinião, título só com tipografia, linha fina,
-   assinatura com foto pequena e fio antes do texto */
-.nl-head { margin-bottom: var(--s4); padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
-.nl-label { margin: 0 0 var(--s2); font: 700 .75rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--accent-2); }
-.nl-head h1 { max-width: none; font-size: clamp(2rem, 6vw, 3.25rem); color: var(--ink); text-wrap: balance; }
-.nl-deck { margin: var(--s2) 0 0; max-width: 46rem; font-size: 1.125rem; line-height: 1.55; color: var(--muted); }
+/* cabeça da coluna na caixa preta da landing, centralizada; o título é ajustado à largura
+   pelo newsletter.js (o clamp é o tamanho sem script) */
+.nl-head { container-type: inline-size; margin-bottom: 3.5rem; padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 3vw, 2rem); border: 1px solid var(--hi-line); background: var(--hi-bg); color: var(--hi-ink); text-align: center; }
+.nl-label { margin: 0 0 1rem; max-width: none; font: 700 .75rem/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--hi-accent-2); }
+.nl-head h1 { max-width: none; font-size: clamp(2.25rem, 8.5cqi, 7rem); color: var(--hi-ink); }
+.nl-deck { margin: 1.25rem 0 0; max-width: none; font-size: clamp(1rem, 1.9cqi, 1.25rem); line-height: 1.55; color: var(--hi-muted); }
 .nl-draft { display: inline-block; margin-right: 1ch; padding: .05rem .4rem; border: 1px solid currentColor; border-radius: .2rem; }
-.nl-by { display: flex; align-items: center; gap: .75rem; margin-top: var(--s3); }
-.nl-by p { margin: 0; font-size: .8125rem; line-height: 1.4; color: var(--muted); }
-.nl-by b { color: var(--ink); }
+.nl-by { display: flex; justify-content: center; align-items: center; gap: .75rem; margin-top: 1.75rem; }
+.nl-by p { margin: 0; max-width: none; text-align: left; font-size: .8125rem; line-height: 1.4; color: var(--hi-muted); }
+.nl-by b { color: var(--hi-ink); }
 .nl-by img, .nl-author img { border-radius: 50%; border: 2px solid var(--accent-2); background: #000; }
 
 /* caixa preta da landing, só no arquivo */
 .nl-box { margin-bottom: var(--s3); }
 .nl-kicker { margin: 0 0 var(--s2); font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; color: var(--hi-muted); }
 
-/* coluna + lateral */
-.nl-grid { display: grid; gap: var(--s4); }
-@media (min-width: 960px) {
-  .nl-grid { grid-template-columns: minmax(0, 1fr) 20rem; gap: var(--s5); align-items: start; }
-  .nl-side { position: sticky; top: var(--s3); }
+/* o texto: a primeira frase em laranja abre a coluna */
+.nl-text p { max-width: none; margin: 0 0 1.5rem; font-size: 1.125rem; line-height: 1.85; }
+.nl-text li { font-size: 1.125rem; }
+.nl-text > p:first-child { margin-bottom: 1.75rem; font-size: 1.25rem; line-height: 1.7; color: var(--ink); }
+.nl-open { color: var(--accent-2); font-weight: 700; }
+.nl-text ul { margin: 0 0 1.5rem; display: grid; gap: .35rem; }
+.nl-text a { font-weight: 700; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--link) 45%, transparent); }
+@media (max-width: 600px) {
+  .nl-text p, .nl-text li { font-size: 1rem; }
+  .nl-text > p:first-child { font-size: 1.0625rem; }
 }
-
-/* a coluna: o primeiro parágrafo abre um pouco maior, sem capitular */
-.nl-text p { font-size: 1.0625rem; line-height: 1.8; }
-.nl-text > p:first-child { font-size: 1.1875rem; line-height: 1.7; color: var(--ink); }
-/* seções das edições longas (retrospectiva): mês em mono laranja, título em caixa alta */
-.nl-text h2 { max-width: var(--measure); margin: var(--s4) 0 var(--s2); font: 700 clamp(1.375rem, 3vw, 1.75rem)/1.15 var(--display); letter-spacing: normal; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
+/* seções das edições longas (retrospectiva): rótulo em mono com o pipe laranja, título em caixa alta */
+.nl-text h2 { max-width: none; margin: 4.5rem 0 1.25rem; font: 700 clamp(1.375rem, 3vw, 1.75rem)/1.15 var(--display); letter-spacing: normal; text-transform: uppercase; color: var(--ink); text-wrap: balance; }
 .nl-text h2::before { content: none; }
-.nl-text h2 em { display: block; margin-bottom: .35rem; font: 700 .75rem/1.4 var(--mono); font-style: normal; letter-spacing: .12em; color: var(--accent-2); }
+.nl-text h2 em { display: block; margin-bottom: .6rem; font: 700 .75rem/1.4 var(--mono); font-style: normal; letter-spacing: .12em; color: var(--muted); }
+.nl-text h2 em::before { content: "| "; color: var(--accent-2); }
 
 /* avisos da organização: fecham o texto, em destaque */
-.nl-text blockquote { margin: var(--s3) 0 0; max-width: var(--measure); padding: var(--s2) var(--s3); border: 1px solid var(--line); border-left: 4px solid var(--accent-2); border-radius: .3rem; background: var(--surface); }
+.nl-text blockquote { margin: 3.5rem 0 0; max-width: none; padding: 1.5rem 1.75rem; border: 1px solid color-mix(in srgb, var(--accent-2) 30%, var(--line)); border-left: 4px solid var(--accent-2); border-radius: .3rem; background: color-mix(in srgb, var(--accent-2) 7%, var(--surface)); }
 .nl-text blockquote p { margin: 0; font-size: 1rem; line-height: 1.7; }
 .nl-text blockquote strong { color: var(--accent-2); }
 
-/* perfil da colunista: largura toda, depois de tudo */
-.nl-author { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s3); align-items: center; padding: var(--s3); border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
-.nl-author p { max-width: none; margin: 0 0 .5rem; font-size: .9375rem; line-height: 1.6; }
+/* janela de terminal só com o título na barra (sem botões nem comando) */
+.nl .term-bar { justify-content: center; padding: .4rem .85rem; }
+
+/* links importantes: depois do texto, em duas colunas quando cabe */
+.nl-links { margin-top: 4rem; }
+.nl-links .term-body { padding: 1.5rem 1.75rem 1.75rem; }
+.nl-links .tree { gap: 1.5rem; max-width: none; font-size: .8125rem; line-height: 1.5; }
+.nl-links .tree li { align-items: baseline; align-content: start; padding-bottom: 1.25rem; border-bottom: 1px dashed var(--line); }
+.nl-links .tree li:last-child { padding-bottom: 0; border-bottom: 0; }
+.nl-links .tree i { position: relative; top: .1em; }
+.nl-links .tree .nl-kind { margin: 0 0 .3rem; font: 700 .6875rem/1.3 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent-2); }
+.nl .nl-links .tree b a { color: var(--link); font-size: .875rem; line-height: 1.45; text-decoration: none; }
+.nl .nl-links .tree b a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.nl-links .tree b a::after { content: " ↗"; color: var(--muted); font-weight: 400; }
+.nl-links .tree .nl-why { margin-top: .35rem; font-size: .75rem; line-height: 1.55; }
+@media (min-width: 760px) {
+  .nl-links .tree { grid-template-columns: 1fr 1fr; column-gap: 2.5rem; }
+  .nl-links .tree li:nth-last-child(2):nth-child(odd) { padding-bottom: 0; border-bottom: 0; }
+}
+
+/* perfil da colunista, depois de tudo */
+.nl-author { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem; align-items: center; padding: 2rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--surface); }
+.nl-author p { max-width: none; margin: 0 0 .75rem; font-size: .9375rem; line-height: 1.6; }
 .nl-author .nl-author-name { font: 700 1.375rem/1.1 var(--display); text-transform: uppercase; }
 .nl-author-name span { margin-left: .5ch; font: 400 .6875rem/1 var(--mono); letter-spacing: .1em; color: var(--accent-2); vertical-align: middle; }
 .nl-author .nl-note { margin: 0; color: var(--muted); font-size: .8125rem; font-style: italic; }
@@ -56,16 +79,11 @@
   .nl-author-name span { display: block; margin: .25rem 0 0; }
 }
 
-/* links: árvore do terminal, compacta na lateral */
-.nl-side .term-body { padding: var(--s2); }
-.nl-side .tree { gap: .75rem; font-size: .8125rem; line-height: 1.5; }
-.nl-side .cmdline { font-size: .8125rem; }
+/* arquivo: lista de edições no mesmo terminal */
 .nl .tree b a { color: var(--ink); text-decoration-color: color-mix(in srgb, var(--accent) 55%, transparent); }
 .nl .tree b a:hover { color: var(--accent); }
+.nl-lede { max-width: none; color: var(--muted); font-size: 1.0625rem; }
 
-/* arquivo */
-.nl-lede { color: var(--muted); font-size: 1.0625rem; }
-
-/* rodapé */
-.nl-foot { padding-top: var(--s3); border-top: 1px solid var(--line); color: var(--muted); font-size: .875rem; }
-.nl-foot p { max-width: none; margin: 0; }
+/* rodapé: o fio na largura do texto */
+.nl-foot { color: var(--muted); font-size: .875rem; }
+.nl-foot p { max-width: none; margin: 0; padding-top: var(--s3); border-top: 1px solid var(--line); }
